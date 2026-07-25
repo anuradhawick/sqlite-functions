@@ -16,7 +16,7 @@ For functions embedded in a Rust application:
 
 ```toml
 [dependencies]
-sqlite-functions = "0.1.1"
+sqlite-functions = "0.1.2"
 ```
 
 For a loadable extension, enable the extension bridge and build your library as
@@ -27,7 +27,7 @@ a `cdylib`:
 crate-type = ["cdylib"]
 
 [dependencies]
-sqlite-functions = { version = "0.1.1", features = ["loadable-extension"] }
+sqlite-functions = { version = "0.1.2", features = ["loadable-extension"] }
 ```
 
 ## Write and register a scalar function
