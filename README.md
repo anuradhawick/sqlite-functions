@@ -127,6 +127,8 @@ that demonstrates the public API with:
 
 - `to_camel_case(TEXT) -> TEXT`, using Unicode-aware `heck` casing rules.
 - `murmur3_32(TEXT|BLOB) -> INTEGER`, using MurmurHash3 x86 32-bit and seed `0`.
+- `capital_concat(TEXT) -> TEXT`, capitalizing and concatenating non-`NULL`
+  values in aggregate input order.
 
 Build it from the repository root:
 
@@ -151,6 +153,17 @@ SELECT to_camel_case('customer display_name');
 
 SELECT murmur3_32('hello');
 -- 613153351
+
+WITH words(position, value) AS (
+  VALUES (1, 'hello world'), (2, 'rust_sqlite')
+)
+SELECT capital_concat(value)
+FROM (
+  SELECT value
+  FROM words
+  ORDER BY position
+);
+-- HelloWorldRustSqlite
 ```
 
 ### Indexing a hash expression

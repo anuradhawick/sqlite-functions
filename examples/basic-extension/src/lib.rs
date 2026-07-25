@@ -1,11 +1,37 @@
-//! Example SQLite extension containing two deterministic scalar functions.
+//! Example SQLite extension containing scalar and aggregate functions.
 
 use std::io::Cursor;
 
-use heck::ToLowerCamelCase as _;
+use heck::{ToLowerCamelCase as _, ToUpperCamelCase as _};
+use sqlite_functions::rusqlite::functions::{Aggregate, Context};
 use sqlite_functions::rusqlite::types::{Type, ValueRef};
 use sqlite_functions::rusqlite::{Connection, Error, Result};
-use sqlite_functions::{Arity, FunctionOptions, register_scalar};
+use sqlite_functions::{Arity, FunctionOptions, register_aggregate, register_scalar};
+
+struct CapitalConcat;
+
+impl Aggregate<Option<String>, Option<String>> for CapitalConcat {
+    fn init(&self, _: &mut Context<'_>) -> Result<Option<String>> {
+        Ok(None)
+    }
+
+    fn step(&self, ctx: &mut Context<'_>, output: &mut Option<String>) -> Result<()> {
+        if let Some(value) = ctx.get::<Option<String>>(0)? {
+            output
+                .get_or_insert_with(String::new)
+                .push_str(&value.to_upper_camel_case());
+        }
+        Ok(())
+    }
+
+    fn finalize(
+        &self,
+        _: &mut Context<'_>,
+        output: Option<Option<String>>,
+    ) -> Result<Option<String>> {
+        Ok(output.flatten())
+    }
+}
 
 /// Register every function provided by this example.
 pub fn register_functions(connection: &Connection) -> Result<()> {
@@ -33,6 +59,14 @@ pub fn register_functions(connection: &Connection) -> Result<()> {
             ValueRef::Integer(_) => Err(Error::InvalidFunctionParameterType(0, Type::Integer)),
             ValueRef::Real(_) => Err(Error::InvalidFunctionParameterType(0, Type::Real)),
         },
+    )?;
+
+    register_aggregate(
+        connection,
+        FunctionOptions::new("capital_concat", Arity::Exact(1))
+            .deterministic()
+            .innocuous(),
+        CapitalConcat,
     )
 }
 

@@ -57,6 +57,36 @@ fn hashes_text_and_blobs_with_fixed_vectors() -> Result<()> {
 }
 
 #[test]
+fn capitalizes_and_concatenates_text() -> Result<()> {
+    let connection = connection()?;
+    connection.execute_batch(
+        "CREATE TABLE words(position INTEGER PRIMARY KEY, value TEXT);
+         INSERT INTO words(value)
+         VALUES ('hello world'), (NULL), ('rust_sqlite'), ('déjà vu');",
+    )?;
+
+    let actual: String = connection.query_row(
+        "SELECT capital_concat(value)
+         FROM (SELECT value FROM words ORDER BY position)",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(actual, "HelloWorldRustSqliteDéjàVu");
+
+    let all_null: Option<String> =
+        connection.query_row("SELECT capital_concat(NULL)", [], |row| row.get(0))?;
+    assert_eq!(all_null, None);
+
+    let empty: Option<String> = connection.query_row(
+        "SELECT capital_concat(value) FROM words WHERE FALSE",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(empty, None);
+    Ok(())
+}
+
+#[test]
 fn expression_index_is_used_with_collision_check() -> Result<()> {
     let connection = connection()?;
     connection.execute_batch(

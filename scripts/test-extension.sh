@@ -14,6 +14,9 @@ output=$(
 .load '$extension_file'
 SELECT to_camel_case('customer display_name');
 SELECT murmur3_32('hello');
+CREATE TABLE words(position INTEGER PRIMARY KEY, value TEXT);
+INSERT INTO words(value) VALUES ('hello world'), (NULL), ('rust_sqlite');
+SELECT capital_concat(value) FROM (SELECT value FROM words ORDER BY position);
 CREATE TABLE records(id INTEGER PRIMARY KEY, value TEXT NOT NULL);
 INSERT INTO records(value) VALUES ('Alpha'), ('Beta'), ('Gamma');
 CREATE INDEX records_murmur ON records(murmur3_32(value));
@@ -26,8 +29,8 @@ SQL
 
 grep -Fxq 'customerDisplayName' <<<"$output"
 grep -Fxq '613153351' <<<"$output"
+grep -Fxq 'HelloWorldRustSqlite' <<<"$output"
 grep -Fxq 'Beta' <<<"$output"
 grep -Fq 'USING INDEX records_murmur' <<<"$output"
 
 echo "Extension smoke test passed: $extension_file"
-
