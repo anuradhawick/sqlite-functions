@@ -1,0 +1,34 @@
+[package]
+name = "sqlite-functions"
+version = "0.1.0"
+edition = "2024"
+description = "A small toolkit for authoring Rust functions for SQLite"
+repository = "https://github.com/anuradhawick/sqlite-functions"
+license = "MIT OR Apache-2.0"
+keywords = ["sqlite", "rusqlite", "extension", "functions"]
+categories = ["database"]
+readme = "README.md"
+
+[workspace]
+members = ["examples/basic-extension"]
+resolver = "2"
+
+[features]
+default = []
+loadable-extension = ["rusqlite/loadable_extension"]
+
+[dependencies]
+rusqlite = { version = "0.40.1", features = ["functions"] }
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+module_name_repetitions = "allow"
+doc_markdown = "allow"

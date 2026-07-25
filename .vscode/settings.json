@@ -1,0 +1,8 @@
+{
+  "rust-analyzer.cargo.features": [
+    "loadable-extension"
+  ],
+  "rust-analyzer.check.features": [
+    "loadable-extension"
+  ]
+}

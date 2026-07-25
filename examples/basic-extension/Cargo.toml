@@ -1,0 +1,22 @@
+[package]
+name = "sqlite-functions-basic-extension"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "sqlite_functions_basic"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+loadable-extension = ["sqlite-functions/loadable-extension"]
+
+[dependencies]
+heck = "0.5.0"
+murmur3 = "0.5.2"
+sqlite-functions = { path = "../.." }
+
+[lints]
+workspace = true
+
