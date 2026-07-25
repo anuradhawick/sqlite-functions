@@ -1,6 +1,6 @@
 # sqlite-functions 
 
-[![CI](https://github.com/anuradhawick/sqlite-functions/actions/workflows/ci.yml/badge.svg)](https://github.com/anuradhawick/sqlite-functions/actions/workflows/ci.yml) [![Crates.io](https://img.shields.io/crates/v/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions) [![Downloads](https://img.shields.io/crates/d/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions) [![Docs.rs](https://docs.rs/sqlite-functions/badge.svg)](https://docs.rs/sqlite-functions) [![License](https://img.shields.io/crates/l/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions)
+[![Publish crates](https://github.com/anuradhawick/sqlite-functions/actions/workflows/publish-crates.yml/badge.svg)](https://github.com/anuradhawick/sqlite-functions/actions/workflows/publish-crates.yml) [![Crates.io](https://img.shields.io/crates/v/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions) [![Downloads](https://img.shields.io/crates/d/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions) [![Docs.rs](https://docs.rs/sqlite-functions/badge.svg)](https://docs.rs/sqlite-functions) [![License](https://img.shields.io/crates/l/sqlite-functions.svg)](https://crates.io/crates/sqlite-functions)
 
 `sqlite-functions` is a small Rust toolkit for writing application-defined
 [SQLite functions](https://sqlite.org/appfunc.html). Define your functions once,
